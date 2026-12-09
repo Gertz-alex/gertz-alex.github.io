@@ -254,7 +254,6 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#home" data-link="home" aria-label="Alex Gertzen, home">
@@ -314,7 +313,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <p>Two projects that show the full path: structuring data so it can be trusted, then turning it into something a stakeholder can act on.</p>
       </div>
       <div class="featured" id="featured"></div>
-      <p style="margin-top:28px"><a class="btn btn-ghost" style="color:var(--ink)" href="#projects" data-link="projects">See all 6 projects</a></p>
+      <p style="margin-top:28px"><a class="btn btn-ghost" style="color:var(--ink)" href="#projects" data-link="projects">See all 8 projects</a></p>
     </div>
   </div>
 
@@ -389,6 +388,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
               <li><time>Spring 2025</time><span>Visualizing NHL Data<small>First big Python analysis project</small></span></li>
               <li><time>2025–now</time><span>Food Expo<small>Boulder Country Club · 350+ members a day</small></span></li>
               <li><time>2026</time><span>ProLifiq, Telco Churn, Biopsy Analysis, Campus Accessibility<small>Full-stack, Power BI, statistics and research projects</small></span></li>
+              <li><time>Fall 2026</time><span>Autographe<small>Senior capstone · backend, database and user survey</small></span></li>
+              <li><time>Fall 2026</time><span>Doorman<small>Student venture · 1st of 9 teams in our first investor pitch</small></span></li>
               <li><time>Dec 2026</time><span>Graduation<small>BS Information Science, Business Analytics minor</small></span></li>
             </ol>
           </div>
@@ -426,8 +427,8 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="section-head">
         <p class="eyebrow">Projects</p>
-        <h2>Six projects, one skill set</h2>
-        <p>Each one covers a different part of the analytics workflow. Select a project to see what I did, the tools I used and what we found.</p>
+        <h2>Eight projects, one skill set</h2>
+        <p>Each one covers a different part of how I work, from analyzing data to pitching an idea. Select a project to see what I did, the tools I used and what we found.</p>
       </div>
       <div class="filters" role="group" aria-label="Filter projects by skill">
         <button class="filter" aria-pressed="true" data-filter="all">All</button>
@@ -435,6 +436,7 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
         <button class="filter" aria-pressed="false" data-filter="sql">SQL &amp; databases</button>
         <button class="filter" aria-pressed="false" data-filter="bi">BI &amp; dashboards</button>
         <button class="filter" aria-pressed="false" data-filter="stats">Statistics</button>
+        <button class="filter" aria-pressed="false" data-filter="sales">Sales &amp; strategy</button>
         <button class="filter" aria-pressed="false" data-filter="team">Team projects</button>
       </div>
       <div class="grid" id="grid"></div>
@@ -602,10 +604,15 @@ const CORR_SVG = (()=>{
   return s+`</svg>`;
 })();
 
+/* ---------- Full slide decks ---------- */
+const deck=(dir,titles)=>titles.map((t,i)=>[`${dir}/s${String(i+1).padStart(2,'0')}.jpg`,`Slide ${i+1} of ${titles.length} · ${t}`]);
+const DOORMAN_DECK=deck('img/doorman',['Doorman: "Every door deserves a Doorman"','The problem: Daisy just wanted to order Thai food','Customer discovery: feedback from 15 potential customers','Product and solution','App step 1: unlock in the app','App step 2: driver drop-off','App step 3: auto-locks, then pickup','App step 4: roommate access','Market opportunity','Competitive feature analysis','Competitive positioning map','Business model: landing page','Pricing strategy: $110 per unit','Breakeven in Year 3 and the $200K ask',"Daisy's life with Doorman",'The team','Potential replication and patent','Start-up cost breakdown','Product specifications','Promotion strategy','Five-year revenue forecast','Five-year expense forecast']);
+const AUTO_DECK=deck('img/autographe',['Autographe: INFO 4700 Senior Capstone','The problem and research','User interviews: what car spotters told us','Survey: what should Autographe build first? (102 responses)','Survey: what would bring people back?','Our solution: spot it, identify it, score it, save it','Objectives and scope','Car classifier','Methods, timeline and process','Wireframes and prototyping','Frontend navigation and setup','Backend and database: how a photo becomes an identified car','Inside the backend: identification, rarity points and security','Deliverables and walkthrough','Limitations and future work','Team contributions','Appendix: backend milestones in Linear','Appendix: Linear projects and live API testing','Appendix: /identify endpoint and database schema','Appendix: backend repo layout and the classifier on Hugging Face','Appendix: Render deploy history and API endpoints']);
+
 /* ---------- Project data ---------- */
 const PROJECTS = [
   {
-    id:'prolifiq', tags:['sql','python','team'], wide:true, featured:true,
+    id:'prolifiq', tags:['sql','python','team'], wide:true,
     title:'ProLifiq', sub:'Student Productivity & Finance Dashboard',
     meta:['Full-stack app','Team of 5'],
     summary:'A web app that combines budgeting, task tracking and scheduling into one dashboard. I helped design the 13-table database behind it.',
@@ -630,7 +637,7 @@ const PROJECTS = [
     links:[['View code on GitHub','https://github.com/ashahi697/INFO4607_Project']]
   },
   {
-    id:'telco', tags:['bi'], wide:true, featured:true,
+    id:'telco', tags:['bi'], wide:true, featured:2,
     title:'Telco Customer Churn', sub:'Power BI Dashboard',
     meta:['Business intelligence','3-page report'],
     summary:'An interactive Power BI report on 7,043 telecom customers across 21 attributes, built to find what drives customers to leave.',
@@ -650,6 +657,47 @@ const PROJECTS = [
       ['img/telco-senior-churn.jpg','Senior citizen view: churn by internet service, payment method and monthly charges'],
       ['img/telco-charges-tenure.jpg','Charges and tenure: total charges by tenure band and churn split']
     ],
+    links:[]
+  },
+  {
+    id:'autographe', tags:['python','sql','team'], featured:1,
+    title:'Autographe', sub:'Senior Capstone: AI Car-Spotting App',
+    meta:['Backend & research','Team of 6'],
+    summary:'Snap a photo of a car, AI identifies it, and it lands in your garage with a rarity score. I built the backend and ran the user survey.',
+    result:['1,390','car trims identified and scored for rarity'],
+    card:'img/autographe/s12.jpg',
+    kpis:[['102','survey responses that set what we built first'],['1,390','car trims scored across 5 rarity tiers'],['6','API endpoints in the FastAPI backend'],['4.18 / 5','top-rated feature: photo identification']],
+    did:[
+      'Built the Python/FastAPI backend with six endpoints (/identify, /spottings, /garage, /challenges, /me, /health) and deployed it on Render with auto-deploys from GitHub pull requests.',
+      'Set up the Supabase (PostgreSQL) database that links makes → models → generations → trims → rarity tiers, with row-level security so each user only sees their own cars.',
+      'Set up the Hugging Face Space that hosts the vehicle classifier and connected it to /identify, with a fallback matching layer when a guess isn\'t in the catalog.',
+      'Designed and deployed the user survey, collecting 102 responses that set the build priority: photo identification (4.18/5) and a virtual garage (3.99/5).',
+      'Tested every endpoint locally and live: 200 for valid photos, 401 when logged out and 415 for unsupported file types.'
+    ],
+    tools:['Python','FastAPI','Supabase','PostgreSQL','Hugging Face','Render','Survey design','Git'],
+    outcome:'A working web app where a user snaps a photo, gets the car identified with a rarity tier (Daily Driver 10 pts up to Barn Find 500 pts), and saves it to a personal garage. The survey shaped the roadmap: 78.8% said challenges would make them spot more, and 87.9% felt more comfortable with license plates blurred, which made plate blurring our next priority.',
+    gallery:AUTO_DECK,
+    links:[]
+  },
+  {
+    id:'doorman', tags:['sales','team'],
+    title:'Doorman', sub:'Student Venture & Investor Pitch',
+    meta:['Sales & strategy','Team of 5'],
+    summary:'A renter-friendly, insulated delivery lockbox we took from customer interviews to an investor pitch, and won.',
+    result:['1st of 9','teams in our first investor pitch'],
+    card:'img/doorman/s01.jpg',
+    kpis:[['1st / 9','place in our first investor pitch'],['15','customer discovery interviews'],['73%','of renters interviewed change their routine around deliveries'],['$110','one-time price vs. $229+ for the closest rival']],
+    did:[
+      'Co-founded a student venture for BUSM 4010 (Entrepreneurship & Innovation): an insulated, self-locking delivery box that hangs over an apartment door with no drilling or outlet.',
+      'Ran customer discovery with 15 renters. What we heard changed our pitch from "cold food" to the bigger pain point: delivery certainty.',
+      'Mapped five competitors (Yale, DoorBox, HomeValet, Minnow and smart lockers) on price and renter fit to sharpen our positioning and prepare for objections.',
+      'Sized the market from 46.1M U.S. renter households down to ~13,000 target households in Boulder and Fort Collins.',
+      'Built the go-to-market plan: TikTok Shop and Instagram demos, campus pop-ups during lease-signing season, and local creator partnerships.',
+      'Pitched a $200K ask to a panel of judges, backed by a five-year model reaching $6.6M in revenue and breakeven in Year 3.'
+    ],
+    tools:['Customer discovery','Pitching','Competitive analysis','Pricing strategy','Go-to-market','Financial modeling'],
+    outcome:'We placed first out of 9 teams in our first investor pitch. The pitch led with a real customer story, backed it with interview data (73% of renters had changed their behavior, and none owned a dedicated solution), and closed on a clear value gap: $110 one-time with no subscription, versus $229 to $499+ for competitors.',
+    gallery:DOORMAN_DECK,
     links:[]
   },
   {
@@ -769,7 +817,7 @@ function cardHTML(p,i){
     </div></button>`;
 }
 document.getElementById('grid').innerHTML = PROJECTS.map(cardHTML).join('');
-document.getElementById('featured').innerHTML = PROJECTS.filter(p=>p.featured).map(p=>cardHTML({...p,wide:false})).join('');
+document.getElementById('featured').innerHTML = PROJECTS.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured).map(p=>cardHTML({...p,wide:false})).join('');
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('click',()=>openProject(c.dataset.id)));
 
 /* filters */
@@ -788,7 +836,7 @@ function openProject(id){
   document.getElementById('mTitle').textContent=p.title;
   document.getElementById('mSub').textContent=p.sub;
   const thumbs=p.gallery.map((g,i)=>{
-    const inner=g[0].startsWith('svg:')?`<span class="t-svg">${g[0]==='svg:er'?'Schema':'Chart'}</span>`:`<img src="${g[0]}" alt="">`;
+    const inner=g[0].startsWith('svg:')?`<span class="t-svg">${g[0]==='svg:er'?'Schema':'Chart'}</span>`:`<img src="${g[0]}" alt="" loading="lazy">`;
     return `<button class="thumb" data-i="${i}" aria-label="Show image ${i+1}: ${g[1]}" aria-current="${i===0}">${inner}</button>`;}).join('');
   document.getElementById('mBody').innerHTML=`
     <div class="kpis">${p.kpis.map(k=>`<div class="kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('')}</div>
